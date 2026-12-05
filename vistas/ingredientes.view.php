@@ -2,70 +2,61 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
-    <title>Ingredientes - Delicias Esme</title>
+    <title>Delicias Esme</title>
     <link rel="stylesheet" href="../vistas/estilos.css">
 </head>
+
 <body>
 
     <h1>Delicias Esme</h1>
-    <h2>Administrar ingredientes</h2>
+    <h2>Nuestros productos</h2>
 
-    <form action="ingredientes.php" method="POST">
-
-        <?php if ($id_producto) { ?>
-            <input type="hidden" name="id_producto"
-                   value="<?php echo $id_producto; ?>">
-        <?php } ?>
-
-        <label>Nombre del ingrediente:</label>
-        <input type="text" name="nombre" required>
-
-        <button type="submit">Agregar ingrediente</button>
-
-    </form>
-
-    <h2>Lista de ingredientes</h2>
+    <a href="../controllers/crear.php">Agregar producto</a>
 
     <table border="1">
         <tr>
             <th>Nombre</th>
+            <th>Precio</th>
+            <th>Ingredientes</th>
             <th>Acciones</th>
         </tr>
 
-        <?php while ($ingrediente = $ingredientes->fetch_assoc()) { ?>
+        <?php while ($producto = $productos->fetch_assoc()) { ?>
             <tr>
-                <td><?php echo $ingrediente['nombre']; ?></td>
+                <td>
+                    <?php echo $producto['nombre']; ?>
+                </td>
 
                 <td>
+                    $<?php echo $producto['precio']; ?>
+                </td>
 
-                    <?php if ($id_producto) { ?>
+                <td>
+                    <?php
+                    $ingredientes = Producto::obtenerIngredientes($producto['id']);
 
-                        <a href="../controllers/editar.php?id=<?php echo $id_producto; ?>">
-                            Editar
-                        </a>
+                    if ($ingredientes) {
+                        while ($ingrediente = $ingredientes->fetch_assoc()) {
+                            echo $ingrediente['nombre'] . " - ";
+                            echo $ingrediente['cantidad'] . " ";
+                            echo $ingrediente['unidad'] . "<br>";
+                        }
+                    }
+                    ?>
+                </td>
 
-                    <?php } else { ?>
+                <td>
+                    <a href="../controllers/editar.php?id=<?php echo $producto['id']; ?>">Editar</a>
 
-                        <a href="../controllers/editar.php?ingrediente_id=<?php echo (int) $ingrediente['id']; ?>">
-    Editar
-</a>
-                    <?php } ?>
-
-                    <a href="ingredientes.php?eliminar=<?php echo $ingrediente['id']; ?><?php if ($id_producto) echo '&id_producto=' . $id_producto; ?>"
-                       onclick="return confirm('¿Seguro que querés eliminar este ingrediente?')">
-                        Eliminar
-                    </a>
-
+                    <a href="../controllers/eliminar.php?id=<?php echo $producto['id']; ?>">Eliminar</a>
                 </td>
             </tr>
         <?php } ?>
 
     </table>
-<?php if (!$id_producto) { ?>
-    <a href="index.php">Volver a productos</a>
-<?php } ?>
 
 </body>
 </html>
