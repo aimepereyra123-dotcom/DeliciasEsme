@@ -48,10 +48,9 @@
 
                     <?php } else { ?>
 
-                        <a href="../controllers/editar.php?ingrediente_id=<?php echo $ingrediente['id']; ?>">
-                            Editar
-                        </a>
-
+                        <a href="../controllers/editar.php?ingrediente_id=<?php echo (int) $ingrediente['id']; ?>">
+    Editar
+</a>
                     <?php } ?>
 
                     <a href="ingredientes.php?eliminar=<?php echo $ingrediente['id']; ?><?php if ($id_producto) echo '&id_producto=' . $id_producto; ?>"
@@ -64,14 +63,9 @@
         <?php } ?>
 
     </table>
-
-    <?php if ($id_producto) { ?>
-        <a href="../controllers/editar.php?id=<?php echo $id_producto; ?>">
-            Volver a editar producto
-        </a>
-    <?php } else { ?>
-        <a href="index.php">Volver a productos</a>
-    <?php } ?>
+<?php if (!$id_producto) { ?>
+    <a href="index.php">Volver a productos</a>
+<?php } ?>
 
 </body>
 </html>
